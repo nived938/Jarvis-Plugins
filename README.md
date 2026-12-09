@@ -4,24 +4,6 @@ A collection of modular, **self-contained single-file Python plugins** for the J
 
 > 💡 **Single-file bundle format:** Multi-module plugins (`build_guide.py`, `disk_map.py`, `face_lock.py`, `google-workspace.py`, `holo_desk.py`) now embed their supporting helper modules directly inside one `.py` file. There are no separate folders or `_helper.py` files to copy manually—just drop the `.py` file you want into your JARVIS `plugins/` directory.
 
-## 🚀 Get the Full JARVIS Application
-
-Want the complete assistant instead of only the standalone plugin collection?
-
-The **fully updated JARVIS MARK LIX (59)** application is maintained in its own repository:
-
-<p align="center">
-  <a href="https://github.com/nived938/Jarvis-Mark-LIX">
-    <img src="https://img.shields.io/badge/Download-JARVIS%20MARK%20LIX%20(59)-blue?style=for-the-badge&logo=github" alt="JARVIS MARK LIX 59 on GitHub">
-  </a>
-</p>
-
-- 🤖 **Complete JARVIS application:** [nived938/Jarvis-Mark-LIX](https://github.com/nived938/Jarvis-Mark-LIX)
-- 🧩 **Integrated plugins directory:** [Browse the plugins included in Mark LIX](https://github.com/nived938/Jarvis-Mark-LIX/tree/main/plugins)
-- 📖 **Full application documentation:** [Read the Mark LIX README](https://github.com/nived938/Jarvis-Mark-LIX/blob/main/readme.md)
-
----
-
 ## 📚 Contents
 
 - [Installation](#-installation)
