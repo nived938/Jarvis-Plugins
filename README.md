@@ -2,16 +2,16 @@
 
 > ✅ **Compatible with JARVIS Mark 58+.**
 
-A collection of modular, **self-contained single-file Python plugins** for the JARVIS desktop assistant. This repository currently provides **6 plugins** (electronics build guidance, disk visualization, face-recognition lock, Google Workspace, Holo Desk, and media downloading) plus **4 upcoming plugins**.
+A collection of modular, **self-contained single-file Python plugins** for the JARVIS desktop assistant. This repository currently provides **11 plugins** plus **4 upcoming plugins**.
 
-> 💡 **Single-file bundle format:** Multi-module plugins (`build_guide.py`, `disk_map.py`, `face_lock.py`, `google-workspace.py`, `holo_desk.py`) embed their supporting helper modules inside one `.py` file—just copy the `.py` file directly into `JARVIS/plugins/`.
+> 💡 **Single-file bundle format:** Multi-module plugins (`build_guide.py`, `disk_map.py`, `face_lock.py`, `google-workspace.py`, `holo_desk.py`, `printer_control.py`, `telegram_remote.py`, `video_summarizer.py`) embed their supporting helper modules inside one `.py` file—just copy the `.py` file directly into `JARVIS/plugins/`.
 
 ---
 
 ## 📚 Contents
 
 - [Installation](#-installation)
-- [Available Plugins (6)](#-available-plugins)
+- [Available Plugins (11)](#-available-plugins)
 - [Upcoming Plugins (4)](#-upcoming-plugins)
 - [Setup and Dependencies](#%EF%B8%8F-setup-and-dependencies)
 - [Privacy and Permissions](#%EF%B8%8F-privacy-and-permissions)
@@ -34,35 +34,51 @@ A collection of modular, **self-contained single-file Python plugins** for the J
 
 ### 🛠️ Build Guide (`build_guide.py`)
 Visual electronics & assembly assistant (`_build_diagram` bundled).
-- **Inspect & guide (`look`):** Analyzes parts from webcam, screen, image file, or part names and generates wiring diagrams or numbered assembly/troubleshooting overlays.
-- **Verify & follow up (`check`, `ask`):** Checks a new photo against the build plan (right, wrong, missing) and answers step or substitute-part follow-ups.
-- **Pinouts & safety (`reference`, `show`):** Looks up official component pinouts online, withholds diagrams for dangerous builds, and keeps photos in memory unless **Keep photos** is enabled.
+- **Inspect & guide (`look`):** Analyzes parts from webcam, screen, image file, or part names and draws wiring diagrams or numbered assembly/troubleshooting overlays.
+- **Verify & follow up (`check`, `ask`, `reference`, `show`):** Checks a new photo against the build plan, answers step follow-ups, fetches official pinouts, and blocks dangerous builds.
 
 ### 💽 Disk Map (`disk_map.py`)
-Live, read-only drive and folder treemap on the JARVIS HUD (`_disk_map_core` & `_live_panels_core` bundled).
-- **Scan any target (`scan`):** Scans drive letters (`C`, `D`), known folders (`downloads`, `desktop`, `appdata`, etc.), or full paths with live progressive rendering.
-- **Navigate & inspect (`focus`, `up`, `close`):** Click to zoom, right-click/`Backspace` to go up, jump via breadcrumbs, hover for size/share, reveal in Explorer, and rescan (`fresh=true`). Never deletes or moves files.
+Live, read-only drive and folder treemap on the JARVIS HUD (`_disk_map_core`, `_live_panels_core` bundled).
+- **Scan & navigate (`scan`, `focus`, `up`, `close`):** Scans drives or known folders with live rendering; click to zoom, right-click/`Backspace` to go up, jump via breadcrumbs, and reveal in Explorer. Never deletes or moves files.
+
+### 📊 Excel Writer (`excel_writer.py`)
+Voice-to-`.xlsx` spreadsheet generator saved to your Desktop.
+- **Build real workbooks:** Turns plain speech into styled Excel tables with bold headers, typed cells, optional `SUM` total rows, and bar/line/pie charts via `openpyxl`.
 
 ### 🔒 Face Lock (`face_lock.py`)
 Local webcam authentication lock (`_face_lock_core` bundled).
-- **3-pose enrollment & liveness (`enroll`):** Captures front/left/right views locally and supports optional head-turn liveness checks to block static photos.
-- **Lock & greet (`lock`, `forget`, `status`):** Locks mic input and covers the window at startup or on command, greets the owner by nickname, denies strangers (`Access denied`), and supports license-key fallback.
+- **3-pose enrollment & liveness (`enroll`):** Captures front/left/right embeddings locally with optional head-turn liveness checks.
+- **Lock & greet (`lock`, `forget`, `status`):** Locks mic input and covers the window until it sees you, greets by nickname, denies strangers (`Access denied`), and supports license-key fallback.
 
 ### 📧 Google Workspace (`google-workspace.py`)
 Unified Gmail and Google Calendar voice plugin (`_google_core`, `_gmail_control`, `_calendar_control` bundled).
-- **Shared OAuth:** Uses one Google Cloud Desktop OAuth Client ID/Secret with separate or combined browser authorization buttons.
-- **Gmail (`service='gmail'`):** `check` unread mail, `read`, `search`, `draft` (default), `send`, and `mark_read`.
-- **Calendar (`service='calendar'`):** View `agenda`, list `next` events, `search`, and `add` timed or all-day events.
+- **Shared OAuth:** Uses one Google Cloud Desktop OAuth Client ID/Secret with browser authorization for Gmail and Calendar.
+- **Actions:** Gmail (`check`, `read`, `search`, `draft`, `send`, `mark_read`) and Calendar (`agenda`, `next`, `search`, `add`).
 
 ### 🖐️ Holo Desk (`holo_desk.py`)
 Hand-tracked floating HUD workspace over your webcam or desktop (`_hands`, `_holo_desk_core`, `_live_panels_core` bundled).
-- **Modes & 10 panels (`mode`, `show`):** Switch between `camera` and transparent `overlay` mode; open `clock`, `system`, `weather`, `news`, `notes`, `routines`, 3D `model`, `image`, `video`, and `text` panels.
-- **Hands, voice & layouts (`this`, `save`, `load`, `clear`, `restore`):** Pinch to move/scroll/tap, fling off-screen to close, pull/two-hand pinch to resize, clap to hide/restore all, point-and-speak (`close this`, `read this`), and save named desks.
+- **Modes & 10 panels (`mode`, `show`):** `camera` or transparent `overlay` mode with `clock`, `system`, `weather`, `news`, `notes`, `routines`, 3D `model`, `image`, `video`, and `text` panels.
+- **Gestures & voice (`this`, `save`, `load`, `clear`, `restore`):** Pinch to move/scroll/tap, fling off-screen to close, pull/two-hand pinch to resize, clap to hide/restore all, point-and-speak (`close this`, `read this`), and save named desks.
 
 ### ⬇️ Media Downloader (`media_downloader.py`)
 1-click background MP4 downloader powered by `yt-dlp`.
-- **Download & clipboard fallback:** Saves MP4 videos from YouTube, Reels, TikTok, X, Facebook, Reddit, etc. to your `Videos` folder, auto-reading the Windows clipboard when no URL is given.
-- **Quality presets:** Supports `best`, `1080p`, `720p`, and `480p` in a non-blocking background thread.
+- **Download & clipboard fallback:** Saves MP4 videos from YouTube, Reels, TikTok, X, Facebook, Reddit, etc. to your `Videos` folder, auto-reading the Windows clipboard when no URL is given (`best`, `1080p`, `720p`, `480p`).
+
+### 🖨️ 3D Printer Control (`printer_control.py`)
+Local-network voice control for Bambu Lab (and Creality) 3D printers (`_printer_core` bundled).
+- **Print & hardware control:** Check `status`/ETA, `pause`/`resume`/`stop` (with confirmation), set nozzle/bed temps or `cooldown`, change `set_speed`, toggle fan & chamber light, `home`, view live `camera_on`/`camera_off`, and enable `monitor_on` milestone alerts.
+
+### 🛑 Task Killer (`task_killer.py`)
+Freeze & zombie task force-killer using `psutil` and Windows hung-window detection.
+- **Kill & inspect (`kill`, `kill_frozen`, `list_heavy`):** Force-closes apps by name, auto-detects and terminates `"Not Responding"` Windows apps while protecting core system processes, and lists top RAM consumers.
+
+### ✈️ Telegram Remote (`telegram_remote.py`)
+Outbound long-polling Telegram bridge to drive JARVIS remotely from your phone (`_telegram_ops` bundled).
+- **Remote control & security:** Sends text or voice commands to your desktop JARVIS with pairing-code allowlist and rate limiting; optionally sends screenshots (`/screen`), webcam shots (`/cam`), system status, file transfers, and away alerts.
+
+### 🎬 Video Summarizer (`video_summarizer.py`)
+Transcript and AI summary/Q&A plugin for links and local media files (`_video_core` bundled).
+- **Summarize & ask (`summarize`, `ask`, `transcript`):** Extracts subtitles or audio transcripts from video URLs (YouTube, Instagram, TikTok, X, etc.), open browser tabs, or dropped/local files and answers follow-up questions.
 
 ---
 
@@ -85,23 +101,29 @@ Install packages into the **same Python environment used to run JARVIS**:
 
 | Plugin | Requirements & Setup |
 |---|---|
-| 🛠️ **Build Guide** | Configured JARVIS vision/AI provider, `opencv-python` (`cv2`), `mss`, `numpy`, and webcam (for camera mode). |
+| 🛠️ **Build Guide** | Configured JARVIS vision/AI provider, `opencv-python` (`cv2`), `mss`, `numpy`, webcam (for camera mode). |
 | 💽 **Disk Map** | Python standard library + JARVIS `PyQt6` UI (no API key required). |
+| 📊 **Excel Writer** | `openpyxl` + configured Gemini API key. |
 | 🔒 **Face Lock** | Webcam, `opencv-python` (`cv2`), `numpy`, and JARVIS `models/face`. |
-| 📧 **Google Workspace** | `google-api-python-client`, `google-auth-oauthlib`, `httplib2`, `requests`, plus your own Google Cloud Desktop OAuth Client ID & Secret (enable Gmail & Calendar APIs). |
+| 📧 **Google Workspace** | `google-api-python-client`, `google-auth-oauthlib`, `httplib2`, `requests`, plus your own Google Cloud Desktop OAuth Client ID & Secret (Gmail & Calendar APIs). |
 | 🖐️ **Holo Desk** | Webcam, `opencv-python` (`cv2`), `numpy`, `PyQt6`, `psutil` (`pynvml` optional for NVIDIA GPU stats). |
 | ⬇️ **Media Downloader** | `yt-dlp` (plus `ffmpeg` on `PATH` for merging video/audio into MP4). |
+| 🖨️ **3D Printer Control** | `paho-mqtt`, `requests`, `Pillow`, `opencv-python` (`cv2`), plus printer IP, serial, and LAN access code in Plugin Settings. |
+| 🛑 **Task Killer** | `psutil` (Windows `"Not Responding"` detection uses `ctypes` `user32`). |
+| ✈️ **Telegram Remote** | `requests`, `Pillow`, `mss`, `av` (plus your Telegram bot token from `@BotFather` and a pairing code). |
+| 🎬 **Video Summarizer** | `yt-dlp`, `av`, `numpy`, and configured JARVIS AI provider (`ffmpeg` recommended for audio fallback). |
 
 ---
 
 ## 🛡️ Privacy and Permissions
 
-- **Build Guide:** Sends frames to your configured AI model only when invoked; photos stay in memory unless **Keep photos** is enabled.
+- **Build Guide & Video Summarizer:** Send frames/transcripts to your configured AI model only when invoked; Build Guide keeps photos in memory unless **Keep photos** is enabled.
 - **Disk Map:** Read-only—never deletes or moves files.
 - **Face Lock:** Stores face embeddings locally on your computer only.
-- **Google Workspace:** Uses your own Google Cloud OAuth credentials and local tokens.
+- **Google Workspace & Telegram Remote:** Use your own OAuth/bot credentials; Telegram screenshot, camera, file-sharing, and startup-listening switches are **off by default**.
 - **Holo Desk:** Uses the webcam locally while open and auto-closes when input lock activates.
-- **Media Downloader:** Only download media you have permission to save.
+- **Task Killer:** Protects core OS processes from termination, but force-closing apps can discard unsaved work.
+- **Media Downloader / Excel Writer / Printer Control:** Operate locally or on your LAN; only download media you have permission to save.
 
 ---
 
