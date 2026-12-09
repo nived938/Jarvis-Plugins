@@ -1,11 +1,8 @@
 # ⚡ JARVIS Plugins 🤖
 
-A collection of modular plugins for the JARVIS desktop assistant. This repository adds capabilities for maps, system monitoring, productivity, media, health, files, Google services, GitHub, and more.
+A collection of modular, **self-contained single-file Python plugins** for the JARVIS desktop assistant. This repository currently provides **6 ready-to-install plugins** covering electronics build guidance, disk space visualization, local face-recognition security, Google Workspace (Gmail & Calendar), a hand-controlled holographic HUD workspace, and media downloading—plus **4 upcoming plugins** in development.
 
-The standalone plugins in this collection were previously tested against **Mark 57**. The full JARVIS application has since advanced to **MARK LIX (59)**. See the complete application link below. Compatibility of individual standalone plugins can still depend on the JARVIS plugin loader and internal APIs available in the build you use.
-
-
-> 🚨 **Important:** A folder containing several Python files is one complete plugin package when those files depend on one another. The helper files are not separate plugins. Copy the entire contents of that folder into JARVIS's plugins directory so the main plugin can import its supporting modules.
+> 💡 **Single-file bundle format:** Multi-module plugins (`build_guide.py`, `disk_map.py`, `face_lock.py`, `google-workspace.py`, `holo_desk.py`) now embed their supporting helper modules directly inside one `.py` file. There are no separate folders or `_helper.py` files to copy manually—just drop the `.py` file you want into your JARVIS `plugins/` directory.
 
 ## 🚀 Get the Full JARVIS Application
 
@@ -23,19 +20,17 @@ The **fully updated JARVIS MARK LIX (59)** application is maintained in its own 
 - 🧩 **Integrated plugins directory:** [Browse the plugins included in Mark LIX](https://github.com/nived938/Jarvis-Mark-LIX/tree/main/plugins)
 - 📖 **Full application documentation:** [Read the Mark LIX README](https://github.com/nived938/Jarvis-Mark-LIX/blob/main/readme.md)
 
-Mark LIX (59) includes the complete JARVIS project, its updated application code, interface, voice and AI systems, and integrated plugin directory. This repository remains the separate collection of plugins and their installation instructions.
-
 ---
 
 ## 📚 Contents
 
-- [Installation](#installation)
-- [Plugin catalogue](#plugin-catalogue)
-- [Folder-based plugin packages](#folder-based-plugin-packages)
-- [Single-file plugins](#single-file-plugins)
-- [Setup and dependencies](#setup-and-dependencies)
-- [Privacy and permissions](#privacy-and-permissions)
-- [Troubleshooting](#troubleshooting)
+- [Installation](#-installation)
+- [Available Plugins (6)](#-available-plugins)
+- [Plugin Features](#-plugin-features)
+- [Upcoming Plugins (4)](#-upcoming-plugins)
+- [Setup and Dependencies](#%EF%B8%8F-setup-and-dependencies)
+- [Privacy and Permissions](#%EF%B8%8F-privacy-and-permissions)
+- [Troubleshooting](#-troubleshooting)
 
 ---
 
@@ -43,249 +38,171 @@ Mark LIX (59) includes the complete JARVIS project, its updated application code
 
 ### 📥 Step 1: Download the repository
 
-Download this repository using **Code → Download ZIP**, then extract the ZIP file.
-
-Or clone it with Git:
+Download this repository using **Code → Download ZIP** and extract it, or clone it with Git:
 
 ~~~bash
 git clone https://github.com/nived938/Jarvis-Plugins.git
 ~~~
 
-### 📂 Step 2: Open your JARVIS plugins directory
+### 📂 Step 2: Copy plugins into your JARVIS `plugins/` folder
 
-Find the existing plugins folder inside the JARVIS project you use.
-
-Example:
+Open the `plugins/` directory inside your JARVIS installation:
 
 ~~~text
 JARVIS/
 └── plugins/
 ~~~
 
-Use the plugins directory belonging to your actual JARVIS installation. Do not create another nested plugins folder.
+Copy any `.py` plugin files you want from the root of this repository (`build_guide.py`, `disk_map.py`, `face_lock.py`, `google-workspace.py`, `holo_desk.py`, `media_downloader.py`) directly into `JARVIS/plugins/`.
 
-### 🧩 Step 3: Install a plugin from a folder
+> 📌 Do not copy `README.md` or `LICENSE` into `JARVIS/plugins/`.
 
-For a plugin stored inside a named folder, open that folder and:
+### 🔄 Step 3: Restart JARVIS
 
-1. Select **all files inside the folder**.
-2. Copy all of them, including files whose names begin with an underscore.
-3. Open your JARVIS plugins folder.
-4. Paste all the copied files directly into that plugins folder.
-
-📌 **Copy the contents of the folder, not the outer folder itself.**
-
-For example, to install **3D Earth Overview**, open the repository's 3D Earth Overview folder, select every file inside it, copy them, and paste them directly into JARVIS/plugins.
-
-The main file and its helper files must stay together. For example, planet_watch.py uses supporting modules such as _planet_live.py and _planet_view.py. Copying only planet_watch.py will leave the plugin incomplete.
-
-### 📄 Step 4: Install a single-file plugin
-
-Some plugins are individual Python files located in the repository root.
-
-For one of these:
-
-1. Find the plugin's .py file in the root of the downloaded repository.
-2. Copy that file.
-3. Paste it directly into JARVIS/plugins.
-
-For example, copy github_sentinel.py and paste it into JARVIS/plugins.
-
-Do not copy README.md or LICENSE into the JARVIS plugins directory.
-
-### 🔄 Step 5: Restart JARVIS
-
-🔄 Restart JARVIS so its plugin loader can discover the new plugin files. Open JARVIS Plugin Settings and complete any setup required by the plugin, such as a location, API token, Google OAuth credentials, or an Obsidian vault path.
-
-Then try one of the example commands in the catalogue.
-
-### 📦 Installing multiple folder-based plugins
-
-You can install more than one folder-based plugin. Repeat the folder installation steps for each package, copying **all files inside each selected folder** into the same JARVIS/plugins directory.
-
-ℹ️ Some packages include the same shared helper file. In this repository, the copies of _live_panels_core.py in Disk Map, Live Panels, and PC Electricity Cost are identical. Only one copy is needed in the destination. Replacing that helper with another copy from this repository is safe because the copies are identical.
+Restart JARVIS so its plugin loader discovers the new files. Open **Plugin Settings** to configure any optional or required settings (such as Google OAuth credentials, webcam selection, or your Face Lock greeting name).
 
 ---
 
-## 🧰 Plugin catalogue
+## 🧰 Available Plugins
 
-✨ There are **26 installable plugin packages/features** in this repository: 6 folder-based packages and 20 single-file plugins.
+| # | Plugin | File | Embedded Modules | Overview |
+|---:|---|---|---|---|
+| 1 | 🛠️ **Build Guide** | `build_guide.py` | `_build_diagram` | Visual electronics & assembly guide that inspects parts via camera/screen/file, draws wiring diagrams or annotated photos, verifies builds, and finds pinouts. |
+| 2 | 💽 **Disk Map** | `disk_map.py` | `_disk_map_core`, `_live_panels_core` | Scans drives or folders and displays a live, clickable treemap of disk usage on the HUD. Strictly read-only. |
+| 3 | 🔒 **Face Lock** | `face_lock.py` | `_face_lock_core` | Local webcam face-recognition lock with 3-pose enrollment, head-turn liveness detection, custom greeting, and `Access denied` protection. |
+| 4 | 📧 **Google Workspace** | `google-workspace.py` | `_google_core`, `_gmail_control`, `_calendar_control` | Unified Gmail and Google Calendar voice control using shared Google OAuth credentials. |
+| 5 | 🖐️ **Holo Desk** | `holo_desk.py` | `_hands`, `_holo_desk_core`, `_live_panels_core` | Full-screen camera or transparent desktop overlay with floating glass panels controlled by hand gestures, mouse, and voice. |
+| 6 | ⬇️ **Media Downloader** | `media_downloader.py` | — | 1-click MP4 video downloader (`yt-dlp`) supporting YouTube, Reels, TikTok, X, Facebook, Reddit, and automatic clipboard URL detection. |
 
-The folder-based packages are each listed as one package in this catalogue. Their supporting Python files are part of that package and are not separate plugins.
+---
 
-| # | Plugin / package | Type | What it does |
+## ✨ Plugin Features
+
+### 🛠️ Build Guide (`build_guide.py`)
+Hands-on electronics and physical assembly helper powered by vision-capable AI models:
+- **Multi-source inspection (`look`)**: Analyzes physical parts from your **webcam** (`camera`, with configurable hold preview), **screen** (`screen`), **image file** (`file`), or **part names alone** (`none`).
+- **Adaptive visual output**: Automatically chooses between a numbered **connection/wiring diagram**, **numbered assembly steps** marked on your photo, **part identification**, or **troubleshooting** with problem spots highlighted.
+- **Work verification (`check`)**: Takes a fresh photo and compares every connection against the current plan, flagging wires as right, wrong, missing, or unclear and circling problem spots.
+- **Interactive follow-ups (`ask`)**: Answers follow-up questions ("which one is the resistor?", "next step", "I only have 330 ohms") using the last in-memory photo, highlights the target component, and can revise the build plan.
+- **Reference pinouts (`reference`) & recall (`show`)**: Fetches official pinouts or manual diagrams from the web (toggleable) and lets you reopen the last diagram or marked photo.
+- **Built-in speed & safety guards**: Immediately detects dark or covered lenses before calling a model, withholds diagrams/steps for builds flagged as dangerous, marks uncertain parts with dashed `?` outlines, shows a fast bounding-box glance preview while the thinking model finishes, and keeps photos in memory unless **Keep photos** is enabled.
+- **Settings**: Preview countdown (`2`/`3`/`5`/`8`s), answer mode (`careful`/`quick`), max wait timeout (`30`/`45`/`60`/`90`s), optional preferred model, online reference lookup toggle, and keep-photos toggle.
+
+### 💽 Disk Map (`disk_map.py`)
+Live, read-only storage analyzer and interactive treemap on the JARVIS HUD:
+- **Flexible targets (`scan`)**: Scan any drive letter (`C`, `D`), common shortcut folder (`downloads`, `desktop`, `documents`, `pictures`, `videos`, `music`, `home`, `appdata`, `temp`, `program files`), or full path (defaults to the system drive).
+- **Live progressive treemap**: Draws blocks while scanning so you see space usage in real time, color-coded by file type (video, images, programs, etc.) and sized proportionally.
+- **Interactive & voice navigation (`focus`, `up`, `close`)**: Click a folder to zoom in, right-click or press `Backspace` to go back up, click breadcrumb segments in the path bar to jump, hover for exact size and percentage share, open the selected item in Windows Explorer, or rescan on demand (`fresh=true`).
+- **Read-only by design**: Never deletes or moves files—reports what uses space so you stay in control.
+
+### 🔒 Face Lock (`face_lock.py`)
+Local webcam authentication gate that restricts desktop assistant access to its owner:
+- **3-pose face enrollment (`enroll`)**: Captures front, slightly left, and slightly right views through your webcam and saves numerical face embeddings strictly on your local computer.
+- **Head-turn liveness check**: Optionally asks you to turn your head left or right during unlock so a static photo cannot bypass the lock.
+- **Input & window protection (`lock`)**: Locks desktop microphone listening and covers the assistant window via `core/inputlock` at startup (when enabled and a license-key fallback exists) or immediately on voice command ("Lock yourself").
+- **Custom greeting & stranger denial**: Greets the owner by a configured nickname (e.g., *"Welcome, Strongest Avenger"*) and displays/announces *"Access denied"* to unrecognized faces.
+- **Camera health & fallback**: Detects busy webcams (naming the app using it), replaces frozen cameras, supports license-key unlock (*"Unlock another way"*), keeps phone-linked requests working, and lets you delete stored face data anytime (`forget`) or check status (`status`).
+- **Settings**: Greeting nickname, lock-on-start toggle, head-turn liveness toggle, match strictness (`Normal`, `Strict`, `Relaxed`), and a **SCAN MY FACE** button.
+
+### 📧 Google Workspace (`google-workspace.py`)
+Unified voice plugin combining Gmail and Google Calendar behind one OAuth setup:
+- **Shared OAuth configuration**: Enter your Google Cloud Desktop App `Client ID` and `Client Secret` once, then authorize Gmail, Calendar, or both via your browser. Also syncs legacy Gmail/Calendar settings automatically.
+- **Gmail (`service='gmail'`)**:
+  - `check`: Summarize unread emails.
+  - `read`: Read a specific email.
+  - `search`: Search mail using Gmail queries (e.g., `from:ali`).
+  - `draft`: Save email drafts (preferred by default so you can review before sending).
+  - `send`: Send emails with recipient, subject, and body (with user confirmation).
+  - `mark_read`: Mark messages as read.
+- **Google Calendar (`service='calendar'`)**:
+  - `agenda`: List events for today or any ISO date.
+  - `next`: Show upcoming events.
+  - `search`: Search upcoming calendar events.
+  - `add`: Create timed or all-day events using ISO-8601 start times and optional duration.
+- **Smart service routing**: Automatically infers `gmail` vs `calendar` from the requested action or parameters even when `service` is omitted.
+
+### 🖐️ Holo Desk (`holo_desk.py`)
+Full-screen augmented camera workspace (or transparent desktop overlay) with hand-tracked floating glass panels:
+- **Two display modes (`mode`)**: **Camera mode** (live webcam feed filling the screen behind floating panels) and **Overlay mode** (panels float directly over your own desktop applications while keeping your mouse free).
+- **10 panel types (`show`)**: `clock`, `system`, `weather` (any city), `news` (by topic), `notes` (connects with Obsidian notes), `routines` (*Coming up*), `model` (3D `.obj` files or JARVIS's head, rotatable by hand), `image`, `video` (local files or links), and `text` (any custom title/text, recipe, list, or assistant response).
+- **Natural hand gestures & mouse support**:
+  - **Pinch** a panel's title bar to drag it; **fling** while moving to throw it (throwing off-screen closes it).
+  - **Pinch inside a list** and move up/down to scroll.
+  - **Pull a held panel toward you** (depth scaling) or **pinch with two hands** and spread/pinch to resize.
+  - **Clap both open hands together** to hide every panel (`clear`); pull them apart to bring them back (`restore`).
+  - **Pinch and hold** on empty space to open a radial ring of panels around your hand; **quick pinch** to tap buttons, headlines, and close (`✕`).
+- **Point-and-speak (`this`)**: Point at or hold any panel and say *"close this"*, *"make this bigger/smaller"*, *"center this"*, or *"read/summarize this"*.
+- **Workspace presets & lock awareness**: Save and reload named desk layouts (`save`, `load`, `desks`), view the interactive gesture guide (`help`), and auto-close if the system input lock activates.
+- **Settings**: Gesture sound effects toggle, depth-to-resize toggle, and default overlay-mode toggle.
+
+### ⬇️ Media Downloader (`media_downloader.py`)
+Fast, background MP4 downloader for desktop use:
+- **Multi-platform support**: Downloads MP4 video from YouTube, Instagram Reels, TikTok, Twitter/X, Facebook, Reddit, and other `yt-dlp`-supported sites directly into your `Videos` folder.
+- **Automatic clipboard detection**: If no URL is spoken or passed, checks your Windows clipboard for an `http://` or `https://` link.
+- **Quality selection**: Supports `best` (default), `1080p`, `720p`, and `480p`.
+- **Non-blocking execution**: Runs downloads in a background daemon thread so JARVIS stays responsive and announces/logs completion.
+
+---
+
+## 🔮 Upcoming Plugins
+
+These plugins are currently in development and are **not yet pushed** to this repository:
+
+| # | Plugin | Planned File | Planned Features |
 |---:|---|---|---|
-| 1 | 🌍 **3D Earth Overview / Planet Watch** | Folder package | Interactive 3D globe and maps with zoom, places, routes, earthquakes, disasters, weather, aircraft, aurora, ISS location, satellite tracking, and optional hand controls. |
-| 2 | 🛠️ **Build Diagram** | Folder package | Uses a photo or camera view to identify components, explain assembly, create connection diagrams, mark possible problems, and compare a new photo with a build plan. |
-| 3 | 💽 **Disk Map** | Folder package | Scans a drive or folder and displays a clickable treemap showing which files and folders use the most storage. It does not delete or move files. |
-| 4 | 📧 **Google Workspace** | Folder package | Includes Gmail and Google Calendar controls. Read/search email, create drafts, send email when requested, view calendar events, search the agenda, and create events. Both controls use the shared Google helper module. |
-| 5 | 📊 **Live Panels** | Folder package | Displays live CPU, RAM, GPU, disk, network, and process information, plus current weather and forecasts for a chosen city. |
-| 6 | ⚡ **PC Electricity Cost** | Folder package | Estimates PC power consumption and electricity costs per hour, day, and month. Includes a live power panel and configurable electricity tariff. |
-| 7 | ✈️ **Aircraft Report** | Single file | Finds aircraft reported near a configured location, provides aircraft details, displays nearby traffic, and can watch for aircraft approaching an alert radius. |
-| 8 | 🎧 **Audio Ripper** | Single file | Extracts audio from a supported video URL and saves an MP3 in the Music folder. Can use a URL copied to the clipboard. |
-| 9 | 👀 **Auto-Pause When Away** | Single file | Uses webcam-based presence detection to pause media when you leave your desk and resume it when you return. |
-| 10 | 🍎 **Calorie Counter** | Single file | Analyzes food shown to the camera, estimates calories and nutrition, and keeps a daily intake total. |
-| 11 | 💬 **Chat Takeover** | Single file | Watches the conversation visible on screen and can reply in your style until you stop it. Includes a focus guard to reduce the risk of typing into the wrong window. |
-| 12 | 📑 **Document Review** | Single file | Organizes an AI-assisted document review into serious points, cautions, and notes to help explain terms and obligations before you act or sign. It is not legal advice. |
-| 13 | 🧘 **Ergonomic Guard** | Single file | Helps with posture checks, 20-20-20 eye breaks, desk stretches, and desk-session tracking. Webcam posture checks are optional. |
-| 14 | 🎂 **Event Countdown** | Single file | Saves birthdays, anniversaries, holidays, bills, and other events, then shows upcoming countdowns and events happening today. |
-| 15 | 🐙 **GitHub Sentinel** | Single file | Looks up GitHub profiles, repositories, repository details, issues, and pull requests. Can also inspect local Git status and pull updates. |
-| 16 | ⬇️ **Media Downloader** | Single file | Downloads videos from supported video sites into the Videos folder. Can use a URL copied to the clipboard. |
-| 17 | 🔔 **Notification Reader** | Single file | Reads notifications from the Windows notification center, filters by app, and watches for a matching sender or phrase. |
-| 18 | 🗃️ **Obsidian Vault** | Single file | Searches and reads Markdown notes, lists recent notes, creates or appends notes, updates daily notes, finds tasks and backlinks, and opens notes in Obsidian. It has no delete action. |
-| 19 | 🍅 **Pomodoro** | Single file | Runs focus and break sessions in the background, announces phase changes, and tracks daily focus time. |
-| 20 | 💪 **Push-up Counter** | Single file | Counts push-ups through the webcam and saves workout sessions. MediaPipe can improve pose tracking when installed. |
-| 21 | 🧠 **Quiz** | Single file | Creates an on-screen quiz from a topic or supplied material, lets you answer at your own pace, and returns results to JARVIS for feedback. |
-| 22 | 🎥 **Screen Recorder** | Single file | Starts, stops, pauses, resumes, and checks a real screen recording. Supports optional microphone audio and Windows hotkeys. |
-| 23 | 📚 **Spaced Repetition / Flashcards** | Single file | Creates and reviews persistent flashcards with an SM-2-style schedule, bringing difficult cards back sooner and easy cards less often. |
-| 24 | 🎵 **Spotify & Media Control** | Single file | Controls Spotify and system media playback, including play/pause, next/previous, search and play, volume, and mute. |
-| 25 | 💧 **Water Reminder** | Single file | Gives recurring hydration reminders, logs water intake, tracks a daily goal, and reports today's total. |
-| 26 | ▶️ **YouTube Controller** | Single file | Controls an active YouTube tab with keyboard shortcuts for playback, seeking, captions, volume, speed, fullscreen, theater mode, miniplayer, and supported ad skipping. |
+| 1 | 📞 **WhatsApp Calls & Call Guard** | `whatsapp_call.py` | **Outgoing & incoming WhatsApp voice/video call control.** Places voice and video calls (`call`, `hangup`), optionally speaks/conveys a message, verifies the opened chat title against the requested contact before dialing so it never calls the wrong person, and works across Windows Desktop (UI Automation), macOS Desktop (Accessibility API, beta), and WhatsApp Web (Playwright). Includes **Incoming Call Guard** (`on`, `off`, `status`, `accept`, `decline`, `decline_message`, `accept_message`, `accept_speak`) with `announce`, `auto_reply`, and `auto_decline` modes, always-announce/always-decline contact lists, unknown-caller auto-decline, custom busy auto-reply text, and Windows call-mic routing. |
+| 2 | 📡 **Network Radar** | `network_radar.py` | **Real-time network diagnostics & animated 360° HUD radar panel.** Displays live Wi-Fi SSID, signal strength %, and connection state; local IPv4 and public IP lookup (`public_ip`); multi-probe TCP socket latency checks (`ping` with min/avg/max ms); active listening ports and owning process inspection (`ports`); and local subnet ARP device discovery (`lan_scan`), alongside a visual 360-degree radar HUD (`radar`/`open`, `close`). |
+| 3 | ⚡ **PC Electricity Cost** | `pc_electricity_cost.py` | **Live PC wattage tracker, electricity bill estimator & Arc Reactor HUD panel.** Identifies your CPU and GPU (using NVIDIA NVML direct milliwatt sensors when available, or load-based TDP curves + PSU efficiency modeling) for a component breakdown (`hardware`), calculates real-time wall draw in watts, cost per hour/day/month, and cumulative session kWh units (`cost`/`status`), displays an Arc Reactor power gauge on the HUD (`panel`/`open`, `close`), and lets you update tariff rates, currency symbols, and daily active hours by voice (`set_rate`) or settings. |
+| 4 | 🌍 **Planet Watch** | `planet_watch.py` | **Interactive 3D globe & street-level map steered by voice, mouse, or hand gestures.** Renders a Sun-lit 3D globe with night-side city lights (NASA VIIRS Black Marble) zooming seamlessly into dark, satellite, or offline street maps (`globe`, `map`, `navigate`) with optional webcam hand control (`hands`). Layers live **earthquakes** (EMSC + USGS) with background alert watches (`quake_watch`), **disasters** (GDACS + NASA EONET), **live aircraft** (`adsb.lol`), **NOAA aurora & Kp forecast** (`aurora`), **weather & sun times**, **country selection with flags & facts** (`country`), **great-circle routes & flight times** (`route`), **ISS tracking & `sgp4` visible pass predictions/reminders** (`iss`, `iss_passes`, `iss_remind`), and **~17,000 live orbital satellites** (`satellites`). |
 
 ---
 
-## 🗂️ Folder-based plugin packages
+## ⚙️ Setup and Dependencies
 
-**Each row below is one complete package.** Copy every file listed in that row from its repository folder and paste all of them directly into JARVIS/plugins. Do not install the helper files as standalone plugins.
+💡 Install Python dependencies into the **exact Python environment used to run JARVIS**.
 
-| Package folder | Files to copy together |
+| Plugin | Requirements & Setup |
 |---|---|
-| 🌍 **3D Earth Overview** | planet_watch.py, _hands.py, _planet_hands.py, _planet_live.py, _planet_view.py |
-| 🛠️ **Build Diagram** | build_guide.py, _build_diagram.py |
-| 💽 **Disk Map** | disk_map.py, _disk_map_core.py, _live_panels_core.py |
-| 📧 **Google Workspace** | _google_core.py, calendar_control.py, gmail_control.py |
-| 📊 **Live Panels** | live_panels.py, _live_panels_core.py |
-| ⚡ **PC Electricity Cost** | pc_electricity_cost.py, _electricity_cost_panel.py, _live_panels_core.py |
+| 🛠️ **Build Guide** | Uses your configured JARVIS AI/vision provider (`google-genai` / configured model) plus `opencv-python` (`cv2`), `mss` (screen capture), and `numpy`. Requires a webcam for camera mode. |
+| 💽 **Disk Map** | Uses Python's standard library for scanning and JARVIS's `PyQt6` desktop UI for rendering. No API key or account needed. |
+| 🔒 **Face Lock** | Requires a webcam, `opencv-python` (`cv2`), `numpy`, and JARVIS's bundled face models (`models/face`). |
+| 📧 **Google Workspace** | Install `google-api-python-client`, `google-auth-oauthlib`, `httplib2`, and `requests`. Requires your own Google Cloud Desktop OAuth credentials (see below). |
+| 🖐️ **Holo Desk** | Requires a webcam, `opencv-python` (`cv2`), `numpy`, `PyQt6`, and `psutil` (`pynvml` optional for NVIDIA GPU telemetry). |
+| ⬇️ **Media Downloader** | Install `yt-dlp` in the JARVIS Python environment. Merging high-resolution video + audio streams into MP4 also requires **FFmpeg** on your system `PATH`. |
 
-For example, **Google Workspace is one folder-based package**. Its Gmail and Calendar controls are two capabilities provided by that package, and both rely on _google_core.py. Copy all three files together.
+### 🔐 Google OAuth Setup (for `google-workspace.py`)
 
----
+🔑 Google Workspace uses **your own Google account**—this repository does not include shared OAuth credentials.
 
-## 📄 Single-file plugins
-
-Each of these is an individual plugin file in the repository root. Copy only the plugin file you want into JARVIS/plugins.
-
-| Plugin | File to copy |
-|---|---|
-| Aircraft Report | aircraft_report.py |
-| Audio Ripper | audio_ripper.py |
-| Auto-Pause When Away | auto_pause_eyes.py |
-| Calorie Counter | calorie_counter.py |
-| Chat Takeover | chat_takeover.py |
-| Document Review | document_review.py |
-| Ergonomic Guard | ergonomic_guard.py |
-| Event Countdown | event_countdown.py |
-| GitHub Sentinel | github_sentinel.py |
-| Media Downloader | media_downloader.py |
-| Notification Reader | notification_reader.py |
-| Obsidian Vault | obsidian_vault.py |
-| Pomodoro | pomodoro.py |
-| Push-up Counter | pushup_counter.py |
-| Quiz | quiz.py |
-| Screen Recorder | screen_recorder.py |
-| Spaced Repetition / Flashcards | spaced_repetition.py |
-| Spotify & Media Control | spotify_control.py |
-| Water Reminder | water_reminder.py |
-| YouTube Controller | youtube_control.py |
+1. Open [Google Cloud Console](https://console.cloud.google.com/) and create or select a project.
+2. Go to **APIs & Services → Library** and enable both the **Gmail API** and **Google Calendar API**.
+3. Configure the **OAuth consent screen** (if set to *Testing*, add your own Google email under **Test users**).
+4. Create an **OAuth Client ID** with application type **Desktop app**.
+5. Open **Google Workspace** in JARVIS Plugin Settings, paste your **Client ID** and **Client Secret**, and save.
+6. Click **Authorize Gmail**, **Authorize Calendar**, or **Authorize Gmail & Calendar** and finish sign-in in your browser.
 
 ---
 
-## ⚙️ Setup and dependencies
+## 🛡️ Privacy and Permissions
 
-💡 Not every plugin needs an API key. Many use local Python or operating-system functionality. Install packages into the **same Python environment used to run JARVIS**, not a separate Python installation.
-
-| Plugin / package | Setup and requirements |
-|---|---|
-| 🌍 **3D Earth Overview / Planet Watch** | The listed public data sources do not require a personal API key. Install sgp4 for ISS pass predictions: pip install sgp4. Basic ISS location display can still work without it. |
-| 🛠️ **Build Diagram** | Uses the AI/vision provider configured in JARVIS and needs a camera frame, photo, screen image, or other supported visual input for image-based tasks. |
-| 📧 **Google Workspace** | Install google-api-python-client and google-auth-oauthlib. Create your own Google Cloud project, enable the Gmail API and Google Calendar API you intend to use, configure a Desktop OAuth client, enter the Client ID and Client Secret in Plugin Settings, and authorize your Google account. |
-| 💽 **Disk Map** | Uses the Python standard library for scanning and the JARVIS desktop UI's PyQt6 dependency for rendering the map. No account or API key is required. |
-| 📊 **Live Panels** | Uses psutil and the JARVIS desktop UI's PyQt6 dependency for system information and panels. GPU telemetry depends on supported NVIDIA driver/NVML availability. Weather data is obtained from a public source and does not require a personal API key. |
-| ⚡ **PC Electricity Cost** | Uses psutil for system information. NVIDIA GPU telemetry is optional and depends on driver/NVML support. Set your local electricity price per kWh in Plugin Settings for more useful cost estimates. |
-| ✈️ **Aircraft Report** | Configure your location in Plugin Settings using coordinates or a place name. Aircraft coverage depends on public volunteer ADS-B receivers, so low-flying aircraft may not appear. |
-| **Audio Ripper and Media Downloader** | Install yt-dlp in the JARVIS environment. Audio extraction/conversion may also need FFmpeg installed and available on PATH. Only download content you have the right to save. |
-| **Auto-Pause, Calorie Counter, and Push-up Counter** | Require a working webcam. Camera analysis uses OpenCV; install opencv-python if it is missing. Push-up counting can use mediapipe for enhanced pose tracking, while its fallback uses OpenCV. |
-| 💬 **Chat Takeover** | Requires a configured Gemini Live connection or the supported REST fallback, plus the screen and keyboard automation dependencies used by the plugin. Focus the intended chat input before starting, keep the correct app focused, and stop takeover when you want to reply manually. |
-| 🔔 **Notification Reader** | Windows 10/11 only. Grant JARVIS notification access in Windows Settings under Privacy & security → Notifications. |
-| 🐙 **GitHub Sentinel** | Public GitHub lookups work without a token. Add your own GitHub Personal Access Token in Plugin Settings if you need private repository access. |
-| 🗃️ **Obsidian Vault** | Choose your Obsidian vault folder in plugin settings. The plugin works directly with Markdown files in that folder. |
-| ▶️ **YouTube Controller** | Requires pyautogui and pygetwindow. pywinauto is optional for enhanced ad-button detection. It controls an already-open YouTube tab and does not search for or open videos. |
-| 🧘 **Ergonomic Guard** | Basic reminders and stretch guidance need no API key. Webcam-based posture checks need a working camera and the relevant vision dependencies. |
-| 🎥 **Screen Recorder** | Needs the capture dependencies and tools available to the JARVIS environment. Microphone capture is optional. See startup logs if a recorder backend is missing. |
-
-### 🔐 Google OAuth setup
-
-🔑 Google Workspace uses **your own Google account**. This repository does not provide shared OAuth credentials.
-
-1. Create a project in Google Cloud Console.
-2. Enable the Gmail API and/or Google Calendar API.
-3. Configure the OAuth consent screen. If the application is in testing mode, add your Google account as a test user.
-4. Create an OAuth Client ID for a **Desktop app**.
-5. Enter the Client ID and Client Secret in the Google Workspace plugin settings.
-6. Press **Authorize** and complete Google's consent flow in the browser.
-
-Gmail can create drafts or send messages. Ask for a draft when you want to review the message before sending.
-
----
-
-## 🛡️ Privacy and permissions
-
-🔒 Some plugins can access sensitive parts of your desktop experience. Understand their behavior before enabling them.
-
-- **Camera plugins** use the webcam for the feature you request. Stop the feature when you are finished.
-- **Chat Takeover** reads visible chat content and can send messages. Verify the focused application and recipient before starting it.
-- **Document Review, Build Diagram, and Calorie Counter** use the AI/vision capabilities configured in JARVIS to analyze the material or image supplied. Do not send confidential material to an AI provider unless you are comfortable with that provider's data handling.
-- **Obsidian Vault** reads and writes Markdown files inside the configured vault. It has no delete action and refuses to overwrite an existing note when creating a new one.
-- **Disk Map** is read-only. It scans names and sizes but does not move or delete files.
-- **Google Workspace and GitHub** use credentials that you provide. Keep tokens, OAuth secrets, and generated credential files private.
-- **Notification Reader** reads Windows notification content after you grant the operating-system permission.
-
-Some plugins save settings or progress in JARVIS's memory/data directory so that timers, events, flashcards, and daily totals can persist across restarts.
+- **Build Guide**: Sends captured camera/screen/file frames to your configured AI model only when you invoke it. Photos stay in memory only unless **Keep photos** is enabled.
+- **Disk Map**: Strictly read-only; reads file/folder names and sizes without moving or deleting anything.
+- **Face Lock**: Stores face embeddings strictly on your local computer; never uploads face data externally.
+- **Google Workspace**: Uses your own OAuth Client ID/Secret and local authorization tokens—keep your credentials private.
+- **Holo Desk**: Uses the local webcam for live background/hand tracking while open and automatically closes if the computer's input lock activates.
+- **Media Downloader**: Only download content you have permission to save.
 
 ---
 
 ## 🧯 Troubleshooting
 
-### JARVIS does not detect a plugin
-
-- Confirm that the main .py file is directly inside the correct JARVIS plugins folder.
-- For a folder-based package, confirm that **every file in that package** was copied into the same destination folder.
-- Make sure you did not paste a folder inside JARVIS/plugins, creating an incorrect nested directory.
-- Restart JARVIS and check its startup/plugin logs for an import or dependency error.
-
-### A plugin loads but a feature does not work
-
-- Check the setup notes above and the plugin's settings.
-- Install missing packages into the Python environment that launches JARVIS.
-- Check whether the feature is Windows-only or needs a camera, internet connection, OAuth authorization, or an active AI provider.
-
-### A plugin stops working after a JARVIS update
-
-The repository was tested against Mark 57. A different JARVIS release may change internal APIs or the plugin loader. Check the error log and compare the affected plugin with the JARVIS version you are running.
-
-### A helper file already exists
-
-Do not rename helper modules. Keep filenames exactly as they are in this repository. The repeated _live_panels_core.py files in Disk Map, Live Panels, and PC Electricity Cost are identical in this repository, so one copy is sufficient.
+- **Plugin not detected in JARVIS**: Confirm the `.py` file is directly inside `JARVIS/plugins/` (not nested in a subfolder) and restart JARVIS.
+- **Missing package error**: Make sure you ran `pip install ...` using the same Python interpreter that launches JARVIS.
+- **Webcam plugin says camera unavailable / in use**: Close any other app holding the webcam (Face Lock names the blocking app when detectable) or select your preferred camera in JARVIS **Audio & Camera** settings.
+- **Media Downloader fails to merge MP4**: Ensure `yt-dlp` is up to date and `ffmpeg` is installed and accessible on your `PATH`.
 
 ---
 
-## 🤝 Third-party plugin credits
+## 🙌 License
 
-Special thanks to **[@upgraderguy777](https://github.com/upgraderguy777)** for the following plugins included in this collection:
-
-| Plugin included here | Source file | Original source |
-|---|---|---|
-| 🔔 **Notification Reader** | `notification_reader.py` | [upgraderguy777/jarvis-plugins](https://github.com/upgraderguy777/jarvis-plugins) |
-| ▶️ **YouTube Controller** | `youtube_control.py` | [upgraderguy777/jarvis-plugins](https://github.com/upgraderguy777/jarvis-plugins) |
-
-These plugins originate from the upstream repository. Please visit and support the original project and preserve the original attribution when using or redistributing these files.
-
-**License note:** The upstream repository distributes these plugins under the **MIT License**. Its LICENSE file contains the copyright notice **Copyright (c) 2026 GEMIND**. Keep the applicable copyright and MIT permission notice with copies or substantial portions of the original code. The upstream license is available [here](https://github.com/upgraderguy777/jarvis-plugins/blob/main/LICENSE).
-
----
-
-## 🙌 Credits and license
-
-This repository contains custom JARVIS plugin work and integrations. Some individual plugins retain their original author and license notices in their source files. Preserve those notices when copying or redistributing code.
-
-See [LICENSE](LICENSE) for the repository license and the source headers for plugin-specific attribution.
+See [LICENSE](LICENSE) for the repository license.
