@@ -1,8 +1,10 @@
 # ⚡ JARVIS Plugins 🤖
 
 > ✅ **Compatible with JARVIS Mark 58+.**
+>
+> 🤖 **Built for:** [FatihMakes/Mark-LVIII](https://github.com/FatihMakes/Mark-LVIII)
 
-A collection of modular, **self-contained single-file Python plugins** for the JARVIS desktop assistant. This repository currently provides **11 plugins** plus **4 upcoming plugins**.
+A collection of modular, **self-contained single-file Python plugins** made for the [JARVIS Mark LVIII](https://github.com/FatihMakes/Mark-LVIII) desktop assistant. This repository currently provides **11 plugins** plus **4 upcoming plugins**.
 
 > 💡 **Single-file bundle format:** Multi-module plugins (`build_guide.py`, `disk_map.py`, `face_lock.py`, `google-workspace.py`, `holo_desk.py`, `printer_control.py`, `telegram_remote.py`, `video_summarizer.py`) embed their supporting helper modules inside one `.py` file—just copy the `.py` file directly into `JARVIS/plugins/`.
 
