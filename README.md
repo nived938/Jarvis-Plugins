@@ -4,7 +4,7 @@
 >
 > 🤖 **Built for:** [FatihMakes/Mark-LVIII](https://github.com/FatihMakes/Mark-LVIII)
 
-A collection of modular, **self-contained single-file Python plugins** made for the [JARVIS Mark LVIII](https://github.com/FatihMakes/Mark-LVIII) desktop assistant. This repository currently provides **11 plugins** plus **4 upcoming plugins**.
+A collection of modular, **self-contained single-file Python plugins** made for the [JARVIS Mark LVIII](https://github.com/FatihMakes/Mark-LVIII) desktop assistant. This repository currently provides **13 plugins** plus **4 upcoming plugins**.
 
 > 💡 **Single-file bundle format:** Multi-module plugins (`build_guide.py`, `disk_map.py`, `face_lock.py`, `google-workspace.py`, `holo_desk.py`, `printer_control.py`, `telegram_remote.py`, `video_summarizer.py`) embed their supporting helper modules inside one `.py` file—just copy the `.py` file directly into `JARVIS/plugins/`.
 
@@ -13,7 +13,7 @@ A collection of modular, **self-contained single-file Python plugins** made for 
 ## 📚 Contents
 
 - [Installation](#-installation)
-- [Available Plugins (11)](#-available-plugins)
+- [Available Plugins (13)](#-available-plugins)
 - [Upcoming Plugins (4)](#-upcoming-plugins)
 - [Setup and Dependencies](#%EF%B8%8F-setup-and-dependencies)
 - [Privacy and Permissions](#%EF%B8%8F-privacy-and-permissions)
@@ -70,6 +70,14 @@ Hand-tracked floating HUD workspace over your webcam or desktop (`_hands`, `_hol
 Local-network voice control for Bambu Lab (and Creality) 3D printers (`_printer_core` bundled).
 - **Print & hardware control:** Check `status`/ETA, `pause`/`resume`/`stop` (with confirmation), set nozzle/bed temps or `cooldown`, change `set_speed`, toggle fan & chamber light, `home`, view live `camera_on`/`camera_off`, and enable `monitor_on` milestone alerts.
 
+### 📻 JARVIS Radio HUD (`radio.py`)
+Circular holographic tuner HUD for global live FM & internet radio stations.
+- **Browse, favorite & play (`open`, `play`, `search`, `favorite`):** Searches 1,500+ global stations via Radio-Browser by name, country, or genre with persistent favorites, rotating tuner dial, waveform display, and auto-mic mute while playing.
+
+### 📺 IPTV & Media Stream (`stream.py`)
+Live IPTV, movies, FM radio & custom M3U stream player inside the HUD.
+- **Stream & manage (`open`, `play`, `browse`, `add_custom`):** Tunes 11,000+ `iptv-org` channels by country/category, movies, FM radio, and custom `.m3u`/stream URLs with virtualized search, playback/volume controls, and auto-mic mute.
+
 ### 🛑 Task Killer (`task_killer.py`)
 Freeze & zombie task force-killer using `psutil` and Windows hung-window detection.
 - **Kill & inspect (`kill`, `kill_frozen`, `list_heavy`):** Force-closes apps by name, auto-detects and terminates `"Not Responding"` Windows apps while protecting core system processes, and lists top RAM consumers.
@@ -111,6 +119,8 @@ Install packages into the **same Python environment used to run JARVIS**:
 | 🖐️ **Holo Desk** | Webcam, `opencv-python` (`cv2`), `numpy`, `PyQt6`, `psutil` (`pynvml` optional for NVIDIA GPU stats). |
 | ⬇️ **Media Downloader** | `yt-dlp` (plus `ffmpeg` on `PATH` for merging video/audio into MP4). |
 | 🖨️ **3D Printer Control** | `paho-mqtt`, `requests`, `Pillow`, `opencv-python` (`cv2`), plus printer IP, serial, and LAN access code in Plugin Settings. |
+| 📻 **JARVIS Radio HUD** | `PyQt6` (`PyQt6.QtMultimedia`), `certifi` (no API key required; uses Radio-Browser). |
+| 📺 **IPTV & Media Stream** | `PyQt6` (`PyQt6.QtMultimedia`, `QGraphicsVideoItem`), `certifi` (no API key required; uses `iptv-org` & Radio-Browser). |
 | 🛑 **Task Killer** | `psutil` (Windows `"Not Responding"` detection uses `ctypes` `user32`). |
 | ✈️ **Telegram Remote** | `requests`, `Pillow`, `mss`, `av` (plus your Telegram bot token from `@BotFather` and a pairing code). |
 | 🎬 **Video Summarizer** | `yt-dlp`, `av`, `numpy`, and configured JARVIS AI provider (`ffmpeg` recommended for audio fallback). |
