@@ -4,16 +4,16 @@
 >
 > 🤖 **Built for:** [FatihMakes/Mark-LVIII](https://github.com/FatihMakes/Mark-LVIII)
 
-A collection of modular, **self-contained single-file Python plugins** made for the [JARVIS Mark LVIII](https://github.com/FatihMakes/Mark-LVIII) desktop assistant. This repository currently provides **13 plugins** plus **4 upcoming plugins**.
+A collection of modular, **self-contained single-file Python plugins** made for the [JARVIS Mark LVIII](https://github.com/FatihMakes/Mark-LVIII) desktop assistant. This repository currently provides **16 plugins** plus **4 upcoming plugins**.
 
-> 💡 **Single-file bundle format:** Multi-module plugins (`build_guide.py`, `disk_map.py`, `face_lock.py`, `google-workspace.py`, `holo_desk.py`, `printer_control.py`, `telegram_remote.py`, `video_summarizer.py`) embed their supporting helper modules inside one `.py` file—just copy the `.py` file directly into `JARVIS/plugins/`.
+> 💡 **Single-file bundle format:** Multi-module plugins (`build_guide.py`, `disk_map.py`, `face_lock.py`, `google-workspace.py`, `holo_desk.py`, `network_radar.py`, `pc_electricity_cost.py`, `planet_watch.py`, `printer_control.py`, `telegram_remote.py`, `video_summarizer.py`) embed their supporting helper modules inside one `.py` file—just copy the `.py` file directly into `JARVIS/plugins/`.
 
 ---
 
 ## 📚 Contents
 
 - [Installation](#-installation)
-- [Available Plugins (13)](#-available-plugins)
+- [Available Plugins (16)](#-available-plugins)
 - [Upcoming Plugins (4)](#-upcoming-plugins)
 - [Setup and Dependencies](#%EF%B8%8F-setup-and-dependencies)
 - [Privacy and Permissions](#%EF%B8%8F-privacy-and-permissions)
@@ -66,6 +66,19 @@ Hand-tracked floating HUD workspace over your webcam or desktop (`_hands`, `_hol
 1-click background MP4 downloader powered by `yt-dlp`.
 - **Download & clipboard fallback:** Saves MP4 videos from YouTube, Reels, TikTok, X, Facebook, Reddit, etc. to your `Videos` folder, auto-reading the Windows clipboard when no URL is given (`best`, `1080p`, `720p`, `480p`).
 
+### 📡 Network Radar (`network_radar.py`)
+Real-time network diagnostics & animated 360° HUD radar panel (`_live_panels_core`, `_network_radar_core`, `_network_radar_panel` bundled).
+- **HUD & diagnostics (`radar`, `ping`, `ports`, `lan_scan`, `public_ip`):** Shows live Wi-Fi SSID/signal %, local & public IP, multi-probe TCP ping latency, active listening ports with process names, and ARP LAN device discovery.
+
+### ⚡ PC Electricity Cost (`pc_electricity_cost.py`)
+Live PC wattage tracker, electricity bill estimator & Arc Reactor HUD panel (`_electricity_cost_panel`, `_live_panels_core` bundled).
+- **Power & cost tracking (`cost`, `panel`, `hardware`, `set_rate`):** Reads CPU/GPU load (with NVIDIA NVML milliwatt sensors when available) to estimate wall draw, hourly/daily/monthly running costs, session kWh units, and configurable tariff rates.
+
+### 🌍 Planet Watch (`planet_watch.py`)
+Interactive 3D Sun-lit globe & street-level map steered by voice, mouse, or hand gestures (`_hands`, `_planet_hands`, `_planet_live`, `_planet_view` bundled).
+- **Globe, maps & spatial layers (`globe`, `map`, `navigate`, `hands`, `route`, `country`):** Zooms seamlessly from a 3D globe with night-side city lights into dark, satellite, or offline street maps, with country facts, great-circle routes, and optional webcam hand control.
+- **Live Earth & orbit feeds (`earthquakes`, `disasters`, `aurora`, `iss`, `iss_passes`, `satellites`):** Tracks EMSC/USGS quakes with background watch alerts (`quake_watch`), GDACS/NASA disasters, local aircraft (`adsb.lol`), NOAA aurora, ISS pass reminders, and ~17,000 orbital satellites.
+
 ### 🖨️ 3D Printer Control (`printer_control.py`)
 Local-network voice control for Bambu Lab (and Creality) 3D printers (`_printer_core` bundled).
 - **Print & hardware control:** Check `status`/ETA, `pause`/`resume`/`stop` (with confirmation), set nozzle/bed temps or `cooldown`, change `set_speed`, toggle fan & chamber light, `home`, view live `camera_on`/`camera_off`, and enable `monitor_on` milestone alerts.
@@ -99,9 +112,9 @@ These plugins are in development and **not yet pushed** to this repository:
 | # | Plugin | Planned File | Features |
 |---:|---|---|---|
 | 1 | 📞 **WhatsApp Calls & Call Guard** | `whatsapp_call.py` | Outgoing voice/video calls & hangup (Windows/macOS Desktop + WhatsApp Web), contact verification before dialing, and incoming call guard (`announce`, `auto_reply`, `auto_decline`, accept/decline/speak, VIP/block lists). |
-| 2 | 📡 **Network Radar** | `network_radar.py` | Animated 360° HUD radar panel, Wi-Fi SSID/signal %, local & public IP lookup, TCP ping latency probes, listening port/process list, and ARP LAN device discovery. |
-| 3 | ⚡ **PC Electricity Cost** | `pc_electricity_cost.py` | Real-time CPU/GPU/wall wattage & session kWh monitor, hourly/daily/monthly cost calculator, voice-configurable tariffs, and an Arc Reactor HUD power panel. |
-| 4 | 🌍 **Planet Watch** | `planet_watch.py` | Interactive 3D Sun-lit globe & street maps (voice, mouse, or hand control) with live earthquakes & alerts, disasters, aircraft, aurora, weather, country facts, routes, ISS passes, and ~17k orbital satellites. |
+| 2 | ✈️ **Air Traffic Radar** | `air_traffic.py` | Animated 360° tactical ADS-B airspace HUD radar (`radar`, `scan`, `flight_info`) tracking overhead aircraft vectors, barometric altitude, ground speed, heading, and closest target telemetry. |
+| 3 | 📈 **Financial & Crypto Ticker** | `market_ticker.py` | Orbital HUD market ticker (`ticker`, `price`, `sentiment`) with live BTC, ETH, SOL, and Gold prices, 24h change curves, Fear & Greed index, and Bitcoin dominance. |
+| 4 | 🛡️ **Threat Sentinel** | `threat_sentinel.py` | Hexagonal cyber defense perimeter HUD (`shield`, `scan`, `ports`) monitoring active network sockets, established foreign endpoints, listening ports, and system security integrity. |
 
 ---
 
@@ -118,6 +131,9 @@ Install packages into the **same Python environment used to run JARVIS**:
 | 📧 **Google Workspace** | `google-api-python-client`, `google-auth-oauthlib`, `httplib2`, `requests`, plus your own Google Cloud Desktop OAuth Client ID & Secret (Gmail & Calendar APIs). |
 | 🖐️ **Holo Desk** | Webcam, `opencv-python` (`cv2`), `numpy`, `PyQt6`, `psutil` (`pynvml` optional for NVIDIA GPU stats). |
 | ⬇️ **Media Downloader** | `yt-dlp` (plus `ffmpeg` on `PATH` for merging video/audio into MP4). |
+| 📡 **Network Radar** | `PyQt6`, `psutil` (`pynvml` optional for panel core; uses `netsh`/`arp`; no API key required). |
+| ⚡ **PC Electricity Cost** | `PyQt6`, `psutil` (`pynvml` optional for NVIDIA GPU milliwatt telemetry). |
+| 🌍 **Planet Watch** | `numpy`, `babel`, `opencv-python` (`cv2`, for hand control), and `sgp4` (`pip install sgp4` for ISS pass predictions; globe & live tracking work without it). |
 | 🖨️ **3D Printer Control** | `paho-mqtt`, `requests`, `Pillow`, `opencv-python` (`cv2`), plus printer IP, serial, and LAN access code in Plugin Settings. |
 | 📻 **JARVIS Radio HUD** | `PyQt6` (`PyQt6.QtMultimedia`), `certifi` (no API key required; uses Radio-Browser). |
 | 📺 **IPTV & Media Stream** | `PyQt6` (`PyQt6.QtMultimedia`, `QGraphicsVideoItem`), `certifi` (no API key required; uses `iptv-org` & Radio-Browser). |
@@ -133,7 +149,8 @@ Install packages into the **same Python environment used to run JARVIS**:
 - **Disk Map:** Read-only—never deletes or moves files.
 - **Face Lock:** Stores face embeddings locally on your computer only.
 - **Google Workspace & Telegram Remote:** Use your own OAuth/bot credentials; Telegram screenshot, camera, file-sharing, and startup-listening switches are **off by default**.
-- **Holo Desk:** Uses the webcam locally while open and auto-closes when input lock activates.
+- **Holo Desk & Planet Watch:** Use the webcam locally only while active/hand-control is enabled; Holo Desk auto-closes when input lock activates, and Planet Watch queries public geospatial/satellite feeds.
+- **Network Radar & PC Electricity Cost:** Inspect local network interfaces, ARP cache, listening ports, and hardware load/power locally.
 - **Task Killer:** Protects core OS processes from termination, but force-closing apps can discard unsaved work.
 - **Media Downloader / Excel Writer / Printer Control:** Operate locally or on your LAN; only download media you have permission to save.
 
